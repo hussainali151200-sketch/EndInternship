@@ -52,7 +52,7 @@ export default function LoginPage() {
         </div>
         <div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#1DB7A6]">
-            Internship Intelligence CRM
+            RecruitOxide Evaluation Portal
           </p>
           <h1 className="text-3xl font-bold leading-tight text-white">
             Structured, weighted,
@@ -125,14 +125,14 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 rounded-xl border border-[#E5EAF0] bg-white p-4 text-xs text-slate-500">
-            <p className="font-medium text-slate-600">Default credentials</p>
+            <p className="font-medium text-slate-600">Contact Us</p>
             <p className="mt-1">
-              Email: <span className="font-mono">admin@recruitoxide.com</span>
+              Email: <span className="font-mono">hello@recruitoxide.com</span>
               <br />
-              Password: <span className="font-mono">123456</span>
+              Website: <span className="font-mono">www.recruitoxide.com</span>
             </p>
             <p className="mt-2 text-[11px] text-slate-400">
-              You will be prompted to reset the password after first login.
+              Forgot password? Contact admin.
             </p>
           </div>
         </div>
