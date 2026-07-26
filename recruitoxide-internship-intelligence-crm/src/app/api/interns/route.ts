@@ -74,6 +74,7 @@ export async function POST(request: NextRequest) {
   } catch (err) {
     if (err instanceof Response) return err;
     console.error("Create intern error:", err);
-    return NextResponse.json({ error: "Failed to create intern." }, { status: 500 });
+    const message = err instanceof Error ? err.message : "Failed to create intern.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

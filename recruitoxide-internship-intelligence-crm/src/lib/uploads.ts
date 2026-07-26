@@ -19,14 +19,24 @@ let client: SupabaseClient | null = null;
 let bucketReady = false;
 
 function getClient(): SupabaseClient {
-  if (!supabaseUrl || !supabaseKey) {
+  if (!supabaseUrl) {
     throw new Error(
-      "Storage not configured. Add NEXT_PUBLIC_SUPABASE_URL and " +
-        "SUPABASE_SERVICE_ROLE_KEY (or NEXT_PUBLIC_SUPABASE_ANON_KEY) to your " +
-        "Vercel environment variables, then redeploy."
+      "Invalid Supabase URL. In Vercel, set NEXT_PUBLIC_SUPABASE_URL to only " +
+        'the project URL, for example "https://your-project.supabase.co". ' +
+        "Do not include an API key or /rest/v1/."
     );
   }
-  if (!client) client = createClient(supabaseUrl, supabaseKey);
+  if (!supabaseKey) {
+    throw new Error(
+      "Supabase service key missing. In Vercel, create the environment variable " +
+        'SUPABASE_SERVICE_ROLE_KEY and paste only the service-role secret as its value.'
+    );
+  }
+  if (!client) {
+    client = createClient(supabaseUrl, supabaseKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  }
   return client;
 }
 

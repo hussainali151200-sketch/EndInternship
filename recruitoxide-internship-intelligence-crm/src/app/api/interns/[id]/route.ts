@@ -106,7 +106,8 @@ export async function PUT(request: NextRequest, { params }: Params) {
   } catch (err) {
     if (err instanceof Response) return err;
     console.error("Update intern error:", err);
-    return NextResponse.json({ error: "Failed to update intern." }, { status: 500 });
+    const message = err instanceof Error ? err.message : "Failed to update intern.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
