@@ -4,7 +4,7 @@ import "./globals.css";
 import { ToastProvider } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "RecruitOxide — Internship Intelligence CRM",
+  title: "RecruitOxide — Evaluation Portal",
   description:
     "Intern Performance Intelligence System by RecruitOxide — structured, weighted, data-forward internship evaluation.",
 };
