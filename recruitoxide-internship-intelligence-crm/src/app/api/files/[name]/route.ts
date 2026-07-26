@@ -1,22 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
 import { getSessionEmail } from "@/lib/auth";
-
-const UPLOAD_DIR = path.join(process.cwd(), "uploads");
-
-const MIME: Record<string, string> = {
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".gif": "image/gif",
-  ".webp": "image/webp",
-  ".pdf": "application/pdf",
-  ".doc": "application/msword",
-  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  ".txt": "text/plain",
-  ".csv": "text/csv",
-};
+import { readStoredFile } from "@/lib/uploads";
 
 export async function GET(
   _request: NextRequest,
@@ -26,19 +10,17 @@ export async function GET(
   if (!email) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { name } = await params;
-  const safe = path.basename(name); // prevent traversal
-  const filePath = path.join(UPLOAD_DIR, safe);
+  const key = name.split("/").pop() ?? name; // prevent traversal
 
-  try {
-    const data = await fs.readFile(filePath);
-    const ext = path.extname(safe).toLowerCase();
-    return new NextResponse(new Uint8Array(data), {
-      headers: {
-        "Content-Type": MIME[ext] ?? "application/octet-stream",
-        "Cache-Control": "private, max-age=3600",
-      },
-    });
-  } catch {
+  const file = await readStoredFile(key);
+  if (!file) {
     return NextResponse.json({ error: "File not found" }, { status: 404 });
   }
+
+  return new NextResponse(new Uint8Array(file.buffer), {
+    headers: {
+      "Content-Type": file.mimeType,
+      "Cache-Control": "private, max-age=3600",
+    },
+  });
 }
