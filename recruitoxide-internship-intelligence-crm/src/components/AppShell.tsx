@@ -56,7 +56,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </div>
       <div className="px-5 pb-4">
         <div className="rounded-lg bg-[#12294a] px-3 py-2 text-[11px] font-medium tracking-wide text-teal-300/90 uppercase">
-          Internship Intelligence CRM
+          Evaluation Portal
         </div>
       </div>
       <nav className="flex-1 space-y-1 px-3">
@@ -120,7 +120,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
             <Menu className="h-5 w-5" />
           </button>
           <div className="hidden lg:block text-sm text-slate-500">
-            Hiring Intelligence Operating System — Intern Performance Module
+            Interns Evaluation OS
           </div>
           {mustReset && (
             <Link
