@@ -78,10 +78,17 @@ change it in **Settings** (force password reset flow).
    ```bash
    cp .env.example .env
    ```
-   | Variable | Description |
-   | --- | --- |
-   | `DATABASE_URL` | PostgreSQL connection string |
-   | `AUTH_SECRET` | Long random string used to sign the session cookie |
+   | Variable | Description | Where to find it |
+   | --- | --- | --- |
+   | `DATABASE_URL` | PostgreSQL connection string | Supabase → Settings → Database → URI |
+   | `AUTH_SECRET` | Long random string signing the session cookie | Any random string |
+   | `SUPABASE_URL` | Supabase project URL (enables file uploads) | Supabase → Settings → API → Project URL |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Secret key for Storage access | Supabase → Settings → API → `service_role` |
+
+   With the Supabase keys set, photo & document uploads go to private
+   `intern-photos` / `intern-documents` Storage buckets (auto-created on first
+   upload) and are served through the authenticated `/api/files` route. Without
+   them, files fall back to the local `./uploads` folder.
 
 4. **Run**
    ```bash
@@ -104,13 +111,15 @@ change it in **Settings** (force password reset flow).
 1. Push the repository to GitHub.
 2. Import the repo at https://vercel.com/new.
 3. Add environment variables in **Project → Settings → Environment Variables**:
-   - `DATABASE_URL` (Supabase/Neon Postgres URI)
+   - `DATABASE_URL` (Supabase Postgres URI — Session pooler or Direct)
    - `AUTH_SECRET`
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
 4. Deploy. Apply the schema once via `npx drizzle-kit push` (or `sql/schema.sql`).
 
-> **Note:** Vercel's filesystem is ephemeral — for permanent photo/document storage in serverless
-> production, point the storage helpers in `src/lib/uploads.ts` at S3/Supabase Storage. On a
-> persistent Node host (VPS, Railway, Fly.io, Docker) local `/uploads` storage works as-is.
+Photo & document uploads are stored permanently in Supabase Storage
+(`intern-photos` / `intern-documents` buckets, created automatically) — nothing
+to provision manually.
 
 ---
 
